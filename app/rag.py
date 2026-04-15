@@ -58,7 +58,8 @@ def build_prompt(question: str, chunks: list[dict]) -> str:
     context = "\n\n".join(context_parts)
     return (
         "Answer the question only from the provided context. "
-        "If the context is not enough, say that clearly.\n\n"
+        "If the answer is stated clearly in the context, answer directly in one or two sentences. "
+        "Only say the context is not enough when the answer is genuinely missing.\n\n"
         f"Question: {question}\n\n"
         f"Context:\n{context}"
     )
@@ -146,7 +147,14 @@ def generate_answer(question: str, chunks: list[dict]) -> str:
         model=settings.groq_model,
         temperature=0,
         messages=[
-            {"role": "system", "content": "You are a careful document question answering assistant."},
+            {
+                "role": "system",
+                "content": (
+                    "You are a careful document question answering assistant. "
+                    "When the retrieved context contains the answer explicitly, respond with that answer clearly. "
+                    "Do not refuse if the answer is present in the context."
+                ),
+            },
             {"role": "user", "content": prompt},
         ],
     )
