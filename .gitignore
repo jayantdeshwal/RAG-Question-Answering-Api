@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*/__pycache__/
+*.pyc
+data/uploads/*
+data/vectorstore/*
+data/jobs/*
+!data/uploads/.gitkeep
+!data/vectorstore/.gitkeep
+!data/jobs/.gitkeep
